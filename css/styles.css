@@ -1,0 +1,1773 @@
+/* ============================================
+   AI FARMING ASSISTANT - COMPLETE UI DESIGN
+   Modern, Clean, Production-Ready CSS
+   ============================================ */
+
+:root {
+    --primary: #2E7D32;
+    --secondary: #F9A825;
+    --accent: #0288D1;
+    --bg-light: #F5F3F0;
+    --bg-white: #FFFFFF;
+    --text-dark: #1A1A1A;
+    --text-light: #666666;
+    --border-color: #E8E8E8;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --danger: #E63946;
+    --info: #2196F3;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --transition: all 0.3s ease;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, var(--bg-light) 0%, #E8E6E0 100%);
+    color: var(--text-dark);
+}
+
+body {
+    overflow: hidden;
+}
+
+/* ============================================
+   HEADER & NAVIGATION
+   ============================================ */
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.appHeader {
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.appHeader h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.screenSelector {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.screenBtn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.screenBtn:hover {
+    background: var(--bg-light);
+}
+
+.screenBtn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.mainContent {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: auto;
+}
+
+/* ============================================
+   SCREEN LAYOUT
+   ============================================ */
+
+.screen {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   MOBILE FRAME
+   ============================================ */
+
+.mobileFrame {
+    position: relative;
+    width: 100%;
+    max-width: 375px;
+    height: 812px;
+    background: var(--bg-white);
+    border-radius: 40px;
+    border: 12px solid #000;
+    box-shadow: var(--shadow-lg), 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.phoneNotch {
+    width: 175px;
+    height: 28px;
+    background: #000;
+    border-radius: 0 0 24px 24px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.phoneContent {
+    flex: 1;
+    width: 100%;
+    background: var(--bg-light);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+}
+
+.phoneContent::-webkit-scrollbar {
+    width: 6px;
+}
+
+.phoneContent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.phoneContent::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+/* ============================================
+   SCREEN HEADER
+   ============================================ */
+
+.screenHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.screenHeader h2 {
+    font-size: 18px;
+    flex: 1;
+    text-align: center;
+}
+
+.btnBack {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.btnBack:hover {
+    background: var(--border-color);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btnPrimary, .btnSecondary, .btnOutline {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin: 10px 0;
+}
+
+.btnPrimary {
+    background: linear-gradient(135deg, var(--primary) 0%, #1E5A1A 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btnPrimary:active {
+    transform: translateY(0);
+}
+
+.btnSecondary {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.btnSecondary:hover {
+    background: rgba(46, 125, 50, 0.05);
+}
+
+.btnOutline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.btnOutline:hover {
+    background: rgba(46, 125, 50, 0.1);
+}
+
+/* ============================================
+   INPUT STYLES
+   ============================================ */
+
+.inputGroup {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: var(--radius-md);
+    margin: 10px 0;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.inputGroup:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+}
+
+.inputGroup i {
+    color: var(--text-light);
+    width: 20px;
+    text-align: center;
+    margin-right: 8px;
+}
+
+.inputGroup input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.inputGroup input::placeholder {
+    color: #999;
+}
+
+.inputGroup label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+
+.card, .weatherCard, .infoCard, .expandableCard {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 10px 0;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.healthCard {
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(249, 168, 37, 0.1) 100%);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 10px 0;
+}
+
+.healthHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.healthScore {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.progressBar {
+    width: 100%;
+    height: 8px;
+    background: rgba(46, 125, 50, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 4px;
+}
+
+/* ============================================
+   LOGIN SCREEN SPECIFIC
+   ============================================ */
+
+.loginScreen {
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+.loginHeader {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.backgroundImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.loginOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(46, 125, 50, 0.6) 100%);
+}
+
+.loginTitle {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    z-index: 2;
+}
+
+.loginForm {
+    flex: 1;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.forgotLink {
+    text-align: right;
+    font-size: 12px;
+    color: var(--primary);
+    text-decoration: none;
+    margin: 8px 0 16px 0;
+}
+
+/* ============================================
+   REGISTER SCREEN SPECIFIC
+   ============================================ */
+
+.registerScreen {
+    display: flex;
+    flex-direction: column;
+}
+
+.registerForm {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.profileUpload {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.uploadBox {
+    width: 100px;
+    height: 100px;
+    border: 2px dashed var(--primary);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.uploadBox:hover {
+    background: rgba(46, 125, 50, 0.1);
+    border-color: var(--accent);
+}
+
+.uploadBox i {
+    font-size: 36px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.uploadBox p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* ============================================
+   DASHBOARD SCREEN SPECIFIC
+   ============================================ */
+
+.dashboardScreen {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 60px;
+}
+
+.dashboardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px;
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.greeting {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.fieldName {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.profileIcon {
+    font-size: 40px;
+    color: var(--primary);
+}
+
+.weatherCard {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary) 0%, #1E5A1A 100%);
+    color: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+.weatherInfo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.weatherInfo i {
+    font-size: 32px;
+}
+
+.temp {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.weatherDetails {
+    font-size: 12px;
+}
+
+.weatherChart {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.weatherChart .bar {
+    width: 4px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 2px;
+}
+
+.aiRecommendation {
+    background: linear-gradient(135deg, rgba(249, 168, 37, 0.1) 0%, rgba(249, 168, 37, 0.05) 100%);
+    border-left: 4px solid var(--secondary);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 12px;
+}
+
+.aiRecommendation h3 {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.aiRecommendation p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.recommendedCrop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.suitability {
+    background: var(--secondary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.quickActions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+}
+
+.actionBtn {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.actionBtn:hover {
+    background: var(--bg-light);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.actionBtn i {
+    font-size: 24px;
+    color: var(--primary);
+}
+
+/* ============================================
+   FIELD OVERVIEW SCREEN
+   ============================================ */
+
+.fieldOverviewScreen {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 60px;
+}
+
+.mapContainer {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin: 12px 0;
+}
+
+.mapImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mapOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fieldBoundary {
+    width: 70%;
+    height: 70%;
+    border: 3px dashed var(--primary);
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.cardSection {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.soilCard, .climateCard {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.soilMetrics, .climateMetrics {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric label {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.metricValue {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.indicator.green {
+    background: var(--success);
+}
+
+.indicator.yellow {
+    background: var(--warning);
+}
+
+.indicator.red {
+    background: var(--danger);
+}
+
+.bar-container {
+    flex: 1;
+    height: 6px;
+    background: rgba(46, 125, 50, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-left: 8px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 3px;
+}
+
+.climateMetrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.climateMetrics .metric {
+    flex-direction: column;
+    gap: 4px;
+}
+
+.climateMetrics .value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ============================================
+   CROP RECOMMENDATION SCREEN
+   ============================================ */
+
+.cropRecommendationScreen {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 60px;
+}
+
+.cropCarousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 16px 12px;
+    scroll-snap-type: x mandatory;
+}
+
+.cropCarousel::-webkit-scrollbar {
+    height: 4px;
+}
+
+.cropCarousel::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.cropCard {
+    flex: 0 0 calc(100% - 24px);
+    background: white;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+}
+
+.cropImage {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+}
+
+.cropImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cropCard h3 {
+    font-size: 18px;
+    padding: 12px 16px 0 16px;
+}
+
+.suitabilityScore {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    margin: 8px 0;
+}
+
+.scoreCircle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.suitabilityScore span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.cropDetails {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-light);
+}
+
+.detail {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.detail i {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.cropActions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+.cropActions .btnPrimary,
+.cropActions .btnOutline {
+    margin: 0;
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.carouselDots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(46, 125, 50, 0.2);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dot.active {
+    background: var(--primary);
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* ============================================
+   CROP DETAIL SCREEN
+   ============================================ */
+
+.cropDetailScreen {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 60px;
+}
+
+.cropDetailImage {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.cropDetailImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detailContent {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detailContent h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.detailSection {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.detailSection h4 {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.detailItem {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.detailItem:last-child {
+    border-bottom: none;
+}
+
+.detailItem span {
+    color: var(--text-light);
+}
+
+.detailItem strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.expandableCard {
+    background: white;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.expandBtn {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    background: white;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+.expandBtn:hover {
+    background: var(--bg-light);
+}
+
+.expandBtn i {
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.expandableCard.expanded .expandBtn i {
+    transform: rotate(180deg);
+}
+
+.expandContent {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: var(--bg-light);
+}
+
+.expandableCard.expanded .expandContent {
+    max-height: 200px;
+    padding: 0 16px 16px 16px;
+}
+
+.expandContent p {
+    font-size: 13px;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+/* ============================================
+   SMART IRRIGATION SCREEN
+   ============================================ */
+
+.irrigationScreen {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    padding-bottom: 70px;
+}
+
+.irrigationCard {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 8px 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.irrigationCard.alert-positive {
+    border-left: 4px solid var(--success);
+}
+
+.irrigationCard.alert-info {
+    border-left: 4px solid var(--info);
+}
+
+.irrigationCard.alert-warning {
+    border-left: 4px solid var(--warning);
+}
+
+.irrigationCard h4 {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.largeText {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 8px 0;
+}
+
+.irrigationCard small {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.chartSection {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 8px 0;
+}
+
+.chartSection h4 {
+    font-size: 14px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.barChart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 120px;
+    gap: 8px;
+}
+
+.chartBar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.chartBar .bar {
+    width: 100%;
+    background: linear-gradient(180deg, var(--primary) 0%, #1E5A1A 100%);
+    border-radius: 4px 4px 0 0;
+}
+
+.chartBar label {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.irrigationMethod {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 8px 0;
+}
+
+.irrigationMethod h4 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.methodCard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+}
+
+.methodCard i {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.methodCard h5 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.methodCard p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* ============================================
+   GROWTH TIMELINE SCREEN
+   ============================================ */
+
+.growthTimelineScreen {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    padding-bottom: 70px;
+}
+
+.timeline {
+    position: relative;
+    padding: 20px 0;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-color);
+}
+
+.timelineItem {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.timelineMarker {
+    position: absolute;
+    left: -36px;
+    top: 20px;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border: 3px solid var(--border-color);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.timelineItem.completed .timelineMarker {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.timelineItem.active .timelineMarker {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.2);
+}
+
+.timelineContent h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.timelineContent p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin: 4px 0;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.badge.completed {
+    background: rgba(76, 175, 80, 0.1);
+    color: var(--success);
+}
+
+.badge.active {
+    background: rgba(46, 125, 50, 0.1);
+    color: var(--primary);
+}
+
+.badge {
+    background: rgba(102, 102, 102, 0.1);
+    color: var(--text-light);
+}
+
+/* ============================================
+   AI DISEASE DETECTION SCREEN
+   ============================================ */
+
+.diseaseDetectionScreen {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    padding-bottom: 70px;
+}
+
+.diseaseDetectionArea {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cameraBox {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.cameraBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cameraBtn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+}
+
+.cameraBtn:hover {
+    transform: scale(1.1);
+}
+
+.resultCard {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.resultCard.detected {
+    border-left: 4px solid var(--danger);
+}
+
+.diseaseResult {
+    margin-top: 12px;
+}
+
+.diseaseResult h5 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--danger);
+}
+
+.confidenceBar {
+    width: 100%;
+    height: 8px;
+    background: rgba(230, 57, 70, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.confidence {
+    height: 100%;
+    background: linear-gradient(90deg, var(--danger) 0%, #FF6B6B 100%);
+    border-radius: 4px;
+}
+
+.affectedAreaVisualization {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin: 12px 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.affectedImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.affectHighlight {
+    position: absolute;
+    top: 30%;
+    left: 40%;
+    width: 80px;
+    height: 100px;
+    border: 2px solid var(--danger);
+    border-radius: 8px;
+    background: rgba(230, 57, 70, 0.2);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.treatmentCard {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    margin: 12px 0;
+}
+
+.treatmentCard h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.treatmentList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.treatment {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: var(--bg-light);
+    border-left: 3px solid var(--success);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* ============================================
+   ANALYTICS DASHBOARD SCREEN
+   ============================================ */
+
+.analyticsScreen {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    padding-bottom: 70px;
+}
+
+.analyticsCard {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 8px 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.analyticsCard h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.lineChart {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 12px;
+}
+
+.chartLine svg {
+    width: 100%;
+    height: 100%;
+}
+
+.pieChart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+.pieChart canvas {
+    max-width: 150px;
+    max-height: 150px;
+}
+
+.chartLegend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.chartLegend div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legendColor {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.growthIndicator {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 100px;
+    margin: 16px 0;
+}
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.stageDot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--border-color);
+    transition: var(--transition);
+}
+
+.stageDot.completed {
+    background: var(--success);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.stageDot.active {
+    background: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+}
+
+.stage label {
+    font-size: 10px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.trendChart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 80px;
+    gap: 8px;
+}
+
+.trendBar {
+    flex: 1;
+    background: linear-gradient(180deg, var(--secondary) 0%, #E69500 100%);
+    border-radius: 4px 4px 0 0;
+}
+
+/* ============================================
+   ALERTS SCREEN
+   ============================================ */
+
+.alertsScreen {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 70px;
+}
+
+.alertsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+.alertItem {
+    display: flex;
+    gap: 12px;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--border-color);
+}
+
+.alertItem.critical {
+    border-left-color: var(--danger);
+}
+
+.alertItem.warning {
+    border-left-color: var(--warning);
+}
+
+.alertItem.info {
+    border-left-color: var(--info);
+}
+
+.alertItem.success {
+    border-left-color: var(--success);
+}
+
+.alertIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.alertItem.critical .alertIcon {
+    background: rgba(230, 57, 70, 0.1);
+    color: var(--danger);
+}
+
+.alertItem.warning .alertIcon {
+    background: rgba(255, 152, 0, 0.1);
+    color: var(--warning);
+}
+
+.alertItem.info .alertIcon {
+    background: rgba(33, 150, 243, 0.1);
+    color: var(--info);
+}
+
+.alertItem.success .alertIcon {
+    background: rgba(76, 175, 80, 0.1);
+    color: var(--success);
+}
+
+.alertContent {
+    flex: 1;
+}
+
+.alertContent h5 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+}
+
+.alertContent p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.alertContent small {
+    font-size: 11px;
+    color: #999;
+}
+
+.alertAction {
+    padding: 6px 12px;
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.alertAction:hover {
+    background: var(--border-color);
+}
+
+/* ============================================
+   BOTTOM NAVIGATION
+   ============================================ */
+
+.bottomNav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: white;
+    border-top: 1px solid var(--border-color);
+    padding: 8px 0;
+    position: fixed;
+    bottom: 0;
+    left: 12px;
+    right: 12px;
+    width: 351px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navBtn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.navBtn:hover {
+    color: var(--primary);
+}
+
+.navBtn.active {
+    color: var(--primary);
+}
+
+/* ============================================
+   ANIMATIONS & EFFECTS
+   ============================================ */
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 480px) {
+    .mobileFrame {
+        max-width: 100%;
+        border-radius: 20px;
+        border-width: 8px;
+        height: auto;
+    }
+
+    .phoneContent {
+        max-height: 600px;
+    }
+
+    .screenSelector {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+.hidden {
+    display: none;
+}
+
+.visible {
+    display: block;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mt-16 {
+    margin-top: 16px;
+}
+
+.mb-16 {
+    margin-bottom: 16px;
+}
+
+.p-16 {
+    padding: 16px;
+}

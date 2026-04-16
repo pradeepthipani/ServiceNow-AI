@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Farming Assistant - Complete UI Design</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="appHeader">
+            <h1>🌾 AI Farming Assistant - Complete UI Design</h1>
+            <div class="screenSelector">
+                <button class="screenBtn active" onclick="showScreen('login')">1. Login</button>
+                <button class="screenBtn" onclick="showScreen('register')">2. Register</button>
+                <button class="screenBtn" onclick="showScreen('dashboard')">3. Dashboard</button>
+                <button class="screenBtn" onclick="showScreen('fieldOverview')">4. Field</button>
+                <button class="screenBtn" onclick="showScreen('cropRecommendation')">5. Crops</button>
+                <button class="screenBtn" onclick="showScreen('cropDetail')">6. Details</button>
+                <button class="screenBtn" onclick="showScreen('irrigation')">7. Irrigation</button>
+                <button class="screenBtn" onclick="showScreen('growthTimeline')">8. Timeline</button>
+                <button class="screenBtn" onclick="showScreen('diseaseDetection')">9. Disease</button>
+                <button class="screenBtn" onclick="showScreen('analytics')">10. Analytics</button>
+                <button class="screenBtn" onclick="showScreen('alerts')">11. Alerts</button>
+            </div>
+        </header>
+
+        <main class="mainContent">
+            <!-- 1. LOGIN SCREEN -->
+            <div id="login" class="screen active">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent loginScreen">
+                        <div class="loginHeader">
+                            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=400&h=300&fit=crop" alt="Farm Background" class="backgroundImage">
+                            <div class="loginOverlay"></div>
+                            <h1 class="loginTitle">Welcome to<br>AI Farming<br>Assistant</h1>
+                        </div>
+                        <div class="loginForm">
+                            <div class="inputGroup">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" placeholder="Phone Number" value="+1 234 567 8900">
+                            </div>
+                            <div class="inputGroup">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" placeholder="Password" value="password123">
+                            </div>
+                            <a href="#" class="forgotLink">Forgot Password?</a>
+                            <button class="btnPrimary">Login</button>
+                            <button class="btnSecondary">Create New Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. REGISTRATION SCREEN -->
+            <div id="register" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent registerScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Create Farming Profile</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+                        <div class="registerForm">
+                            <div class="profileUpload">
+                                <div class="uploadBox">
+                                    <i class="fas fa-user-circle"></i>
+                                    <p>Upload Photo</p>
+                                </div>
+                            </div>
+                            <div class="inputGroup">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="Your full name" value="Rajesh Kumar">
+                            </div>
+                            <div class="inputGroup">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="Phone number" value="+91 98765 43210">
+                            </div>
+                            <div class="inputGroup">
+                                <label>Farm Location</label>
+                                <input type="text" placeholder="City, State" value="Punjab, India">
+                            </div>
+                            <div class="inputGroup">
+                                <label>Farm Size (Acres)</label>
+                                <input type="number" placeholder="Size in acres" value="25">
+                            </div>
+                            <div class="inputGroup">
+                                <label>Password</label>
+                                <input type="password" placeholder="Create password" value="secure123">
+                            </div>
+                            <button class="btnPrimary">Register</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. HOME DASHBOARD -->
+            <div id="dashboard" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent dashboardScreen">
+                        <div class="dashboardHeader">
+                            <div>
+                                <p class="greeting">Hello, Farmer 👋</p>
+                                <h2 class="fieldName">North Field, Punjab</h2>
+                            </div>
+                            <div class="profileIcon"><i class="fas fa-user-circle"></i></div>
+                        </div>
+
+                        <div class="weatherCard">
+                            <div class="weatherInfo">
+                                <div>
+                                    <i class="fas fa-cloud-sun"></i>
+                                    <span class="temp">28°C</span>
+                                </div>
+                                <div class="weatherDetails">
+                                    <p>Sunny</p>
+                                    <small>Rain: 20% chance</small>
+                                </div>
+                            </div>
+                            <div class="weatherChart">
+                                <div class="bar" style="height: 60%;"></div>
+                                <div class="bar" style="height: 40%;"></div>
+                                <div class="bar" style="height: 70%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="aiRecommendation">
+                            <h3>🤖 AI Recommendation</h3>
+                            <p>Best crop this week:</p>
+                            <div class="recommendedCrop">
+                                <span>🌽 Corn</span>
+                                <span class="suitability">92% suitable</span>
+                            </div>
+                        </div>
+
+                        <div class="quickActions">
+                            <button class="actionBtn">
+                                <i class="fas fa-camera"></i>
+                                <span>Scan Crop</span>
+                            </button>
+                            <button class="actionBtn">
+                                <i class="fas fa-droplet"></i>
+                                <span>Water Today</span>
+                            </button>
+                            <button class="actionBtn">
+                                <i class="fas fa-leaf"></i>
+                                <span>My Crops</span>
+                            </button>
+                            <button class="actionBtn">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analytics</span>
+                            </button>
+                        </div>
+
+                        <div class="healthCard">
+                            <div class="healthHeader">
+                                <h4>Farm Health</h4>
+                                <span class="healthScore">82%</span>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress" style="width: 82%;"></div>
+                            </div>
+                            <small>Healthy crops detected</small>
+                        </div>
+
+                        <div class="bottomNav">
+                            <button class="navBtn active"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. FIELD OVERVIEW -->
+            <div id="fieldOverview" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent fieldOverviewScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Field Overview</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="mapContainer">
+                            <img src="https://images.unsplash.com/photo-1500382017468-7049fae79ead?w=400&h=250&fit=crop" alt="Farm Map" class="mapImage">
+                            <div class="mapOverlay">
+                                <div class="fieldBoundary"></div>
+                            </div>
+                        </div>
+
+                        <div class="cardSection">
+                            <div class="infoCard soilCard">
+                                <h4>🌱 Soil Health</h4>
+                                <div class="soilMetrics">
+                                    <div class="metric">
+                                        <label>pH Level</label>
+                                        <div class="metricValue">
+                                            <span>6.5</span>
+                                            <div class="indicator green"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric">
+                                        <label>Nitrogen (N)</label>
+                                        <div class="bar-container">
+                                            <div class="bar-fill" style="width: 75%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric">
+                                        <label>Phosphorus (P)</label>
+                                        <div class="bar-container">
+                                            <div class="bar-fill" style="width: 60%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric">
+                                        <label>Potassium (K)</label>
+                                        <div class="bar-container">
+                                            <div class="bar-fill" style="width: 80%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="infoCard climateCard">
+                                <h4>🌦️ Climate Info</h4>
+                                <div class="climateMetrics">
+                                    <div class="metric">
+                                        <label>Temperature</label>
+                                        <span class="value">28°C</span>
+                                    </div>
+                                    <div class="metric">
+                                        <label>Humidity</label>
+                                        <span class="value">65%</span>
+                                    </div>
+                                    <div class="metric">
+                                        <label>Rainfall</label>
+                                        <span class="value">12 mm</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btnPrimary">Get Crop Recommendations</button>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn active"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. AI CROP RECOMMENDATION -->
+            <div id="cropRecommendation" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent cropRecommendationScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Crop Recommendations</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="cropCarousel">
+                            <div class="cropCard">
+                                <div class="cropImage">
+                                    <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&h=300&fit=crop" alt="Corn">
+                                </div>
+                                <h3>🌽 Corn</h3>
+                                <div class="suitabilityScore">
+                                    <div class="scoreCircle">92%</div>
+                                    <span>Highly Suitable</span>
+                                </div>
+                                <div class="cropDetails">
+                                    <div class="detail">
+                                        <i class="fas fa-droplet"></i>
+                                        <span>Medium Water</span>
+                                    </div>
+                                    <div class="detail">
+                                        <i class="fas fa-coins"></i>
+                                        <span>High Profit</span>
+                                    </div>
+                                </div>
+                                <div class="cropActions">
+                                    <button class="btnPrimary">Plant</button>
+                                    <button class="btnOutline">Skip</button>
+                                </div>
+                            </div>
+
+                            <div class="cropCard">
+                                <div class="cropImage">
+                                    <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=400&h=300&fit=crop" alt="Wheat">
+                                </div>
+                                <h3>🌾 Wheat</h3>
+                                <div class="suitabilityScore">
+                                    <div class="scoreCircle">87%</div>
+                                    <span>Very Suitable</span>
+                                </div>
+                                <div class="cropDetails">
+                                    <div class="detail">
+                                        <i class="fas fa-droplet"></i>
+                                        <span>Low Water</span>
+                                    </div>
+                                    <div class="detail">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Medium Profit</span>
+                                    </div>
+                                </div>
+                                <div class="cropActions">
+                                    <button class="btnPrimary">Plant</button>
+                                    <button class="btnOutline">Skip</button>
+                                </div>
+                            </div>
+
+                            <div class="cropCard">
+                                <div class="cropImage">
+                                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Soybean">
+                                </div>
+                                <h3>🫘 Soybean</h3>
+                                <div class="suitabilityScore">
+                                    <div class="scoreCircle">78%</div>
+                                    <span>Suitable</span>
+                                </div>
+                                <div class="cropDetails">
+                                    <div class="detail">
+                                        <i class="fas fa-droplet"></i>
+                                        <span>High Water</span>
+                                    </div>
+                                    <div class="detail">
+                                        <i class="fas fa-coins"></i>
+                                        <span>Medium Profit</span>
+                                    </div>
+                                </div>
+                                <div class="cropActions">
+                                    <button class="btnPrimary">Plant</button>
+                                    <button class="btnOutline">Skip</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carouselDots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. CROP DETAIL -->
+            <div id="cropDetail" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent cropDetailScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Corn Details</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="cropDetailImage">
+                            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&h=300&fit=crop" alt="Corn">
+                        </div>
+
+                        <div class="detailContent">
+                            <h3>🌽 Corn</h3>
+                            
+                            <div class="detailSection">
+                                <h4>Growing Details</h4>
+                                <div class="detailItem">
+                                    <span>Duration:</span>
+                                    <strong>90-120 days</strong>
+                                </div>
+                                <div class="detailItem">
+                                    <span>Expected Yield:</span>
+                                    <strong>40-50 tons/acre</strong>
+                                </div>
+                                <div class="detailItem">
+                                    <span>Season:</span>
+                                    <strong>Summer</strong>
+                                </div>
+                            </div>
+
+                            <div class="expandableCard">
+                                <button class="expandBtn" onclick="this.parentElement.classList.toggle('expanded')">
+                                    💧 Water Plan
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="expandContent">
+                                    <p>Water every 3-5 days, depending on weather. Total: 500-600 mm for season.</p>
+                                </div>
+                            </div>
+
+                            <div class="expandableCard">
+                                <button class="expandBtn" onclick="this.parentElement.classList.toggle('expanded')">
+                                    🌿 Fertilizer
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="expandContent">
+                                    <p>NPK: 120-80-80 kg/acre. Organic compost recommended.</p>
+                                </div>
+                            </div>
+
+                            <div class="expandableCard">
+                                <button class="expandBtn" onclick="this.parentElement.classList.toggle('expanded')">
+                                    🐛 Pest Control
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="expandContent">
+                                    <p>Monitor for stem borers. Use neem spray or eco-friendly pesticides.</p>
+                                </div>
+                            </div>
+
+                            <button class="btnPrimary">Start Farming Plan</button>
+                        </div>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. SMART IRRIGATION -->
+            <div id="irrigation" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent irrigationScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Smart Irrigation</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="irrigationCard alert-positive">
+                            <h4>💧 Today's Recommendation</h4>
+                            <p class="largeText">20 liters/acre</p>
+                            <small>Optimal watering based on weather</small>
+                        </div>
+
+                        <div class="irrigationCard alert-info">
+                            <h4>⚠️ Rain Alert</h4>
+                            <p>Rain expected tomorrow → Skip watering</p>
+                            <small>Probability: 85%</small>
+                        </div>
+
+                        <div class="chartSection">
+                            <h4>Weekly Irrigation Plan</h4>
+                            <div class="barChart">
+                                <div class="chartBar">
+                                    <div class="bar" style="height: 70%;"></div>
+                                    <label>Mon</label>
+                                </div>
+                                <div class="chartBar">
+                                    <div class="bar" style="height: 50%;"></div>
+                                    <label>Tue</label>
+                                </div>
+                                <div class="chartBar">
+                                    <div class="bar" style="height: 0%;"></div>
+                                    <label>Wed</label>
+                                </div>
+                                <div class="chartBar">
+                                    <div class="bar" style="height: 60%;"></div>
+                                    <label>Thu</label>
+                                </div>
+                                <div class="chartBar">
+                                    <div class="bar" style="height: 80%;"></div>
+                                    <label>Fri</label>
+                                </div>
+                                <div class="chartBar">
+                                    <div class="bar" style="height: 30%;"></div>
+                                    <label>Sat</label>
+                                </div>
+                                <div class="chartBar">
+                                    <div class="bar" style="height: 10%;"></div>
+                                    <label>Sun</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="irrigationMethod">
+                            <h4>Suggested Method</h4>
+                            <div class="methodCard">
+                                <i class="fas fa-shower"></i>
+                                <div>
+                                    <h5>Drip Irrigation</h5>
+                                    <p>Water-efficient, direct to roots</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btnPrimary">Schedule Irrigation</button>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. GROWTH TIMELINE -->
+            <div id="growthTimeline" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent growthTimelineScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Growth Timeline</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="timeline">
+                            <div class="timelineItem completed">
+                                <div class="timelineMarker"></div>
+                                <div class="timelineContent">
+                                    <h4>Week 1-2: Planting</h4>
+                                    <p>💧 Water regularly</p>
+                                    <p>🌿 Apply compost</p>
+                                    <span class="badge completed">Completed</span>
+                                </div>
+                            </div>
+
+                            <div class="timelineItem completed">
+                                <div class="timelineMarker"></div>
+                                <div class="timelineContent">
+                                    <h4>Week 3-5: Growth</h4>
+                                    <p>📊 Monitor progress</p>
+                                    <p>🐛 Check for pests</p>
+                                    <span class="badge completed">Completed</span>
+                                </div>
+                            </div>
+
+                            <div class="timelineItem active">
+                                <div class="timelineMarker"></div>
+                                <div class="timelineContent">
+                                    <h4>Week 6-10: Maturation</h4>
+                                    <p>🌡️ Manage temperature</p>
+                                    <p>💪 Strengthen stems</p>
+                                    <span class="badge active">In Progress</span>
+                                </div>
+                            </div>
+
+                            <div class="timelineItem">
+                                <div class="timelineMarker"></div>
+                                <div class="timelineContent">
+                                    <h4>Week 11-12: Harvest</h4>
+                                    <p>🎯 Prepare harvest</p>
+                                    <p>📈 Expect yield</p>
+                                    <span class="badge">Upcoming</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btnPrimary">View Full Guide</button>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. AI DISEASE DETECTION -->
+            <div id="diseaseDetection" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent diseaseDetectionScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>AI Disease Detection</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="diseaseDetectionArea">
+                            <div class="cameraBox">
+                                <img src="https://images.unsplash.com/photo-1500382017468-7049fae79ead?w=400&h=300&fit=crop" alt="Plant Image">
+                                <button class="cameraBtn"><i class="fas fa-camera"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="resultCard detected">
+                            <h4>🔍 Detection Result</h4>
+                            <div class="diseaseResult">
+                                <h5>Leaf Blight</h5>
+                                <div class="confidenceBar">
+                                    <div class="confidence" style="width: 87%;"></div>
+                                </div>
+                                <p>Confidence: <strong>87%</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="affectedAreaVisualization">
+                            <img src="https://images.unsplash.com/photo-1500382017468-7049fae79ead?w=400&h=300&fit=crop" alt="Affected Area" class="affectedImage">
+                            <div class="affectHighlight"></div>
+                        </div>
+
+                        <div class="treatmentCard">
+                            <h4>🌿 Treatment Recommendations</h4>
+                            <div class="treatmentList">
+                                <div class="treatment">
+                                    <span>🌱 Organic neem spray</span>
+                                </div>
+                                <div class="treatment">
+                                    <span>✂️ Remove affected leaves</span>
+                                </div>
+                                <div class="treatment">
+                                    <span>💨 Improve air circulation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btnPrimary">Get Detailed Treatment</button>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. ANALYTICS DASHBOARD -->
+            <div id="analytics" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent analyticsScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Analytics Dashboard</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="analyticsCard">
+                            <h4>📈 Yield Prediction</h4>
+                            <div class="lineChart">
+                                <div class="chartLine">
+                                    <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                                        <polyline points="0,30 20,20 40,15 60,10 80,8 100,5" fill="none" stroke="#2E7D32" stroke-width="1"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p>Expected: <strong>45 tons/acre</strong></p>
+                        </div>
+
+                        <div class="analyticsCard">
+                            <h4>💰 Profit vs Cost</h4>
+                            <div class="pieChart">
+                                <canvas id="profitChart" width="100" height="100"></canvas>
+                            </div>
+                            <div class="chartLegend">
+                                <div><span class="legendColor" style="background: #2E7D32;"></span>Profit: ₹45,000</div>
+                                <div><span class="legendColor" style="background: #F9A825;"></span>Cost: ₹25,000</div>
+                            </div>
+                        </div>
+
+                        <div class="analyticsCard">
+                            <h4>🌱 Crop Growth Progress</h4>
+                            <div class="growthIndicator">
+                                <div class="stage" style="width: 25%;">
+                                    <div class="stageDot completed"></div>
+                                    <label>Planting</label>
+                                </div>
+                                <div class="stage" style="width: 25%;">
+                                    <div class="stageDot completed"></div>
+                                    <label>Growth</label>
+                                </div>
+                                <div class="stage" style="width: 25%;">
+                                    <div class="stageDot active"></div>
+                                    <label>Maturation</label>
+                                </div>
+                                <div class="stage" style="width: 25%;">
+                                    <div class="stageDot"></div>
+                                    <label>Harvest</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analyticsCard">
+                            <h4>💧 Water Usage Trend</h4>
+                            <div class="trendChart">
+                                <div class="trendBar" style="height: 70%;"></div>
+                                <div class="trendBar" style="height: 50%;"></div>
+                                <div class="trendBar" style="height: 65%;"></div>
+                                <div class="trendBar" style="height: 45%;"></div>
+                            </div>
+                            <small>Week-by-week water consumption</small>
+                        </div>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. ALERTS & NOTIFICATIONS -->
+            <div id="alerts" class="screen">
+                <div class="mobileFrame">
+                    <div class="phoneNotch"></div>
+                    <div class="phoneContent alertsScreen">
+                        <div class="screenHeader">
+                            <button class="btnBack"><i class="fas fa-arrow-left"></i></button>
+                            <h2>Alerts & Notifications</h2>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div class="alertsList">
+                            <div class="alertItem critical">
+                                <div class="alertIcon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="alertContent">
+                                    <h5>Pest Risk Detected</h5>
+                                    <p>High probability of aphids in next 48 hours</p>
+                                    <small>2 hours ago</small>
+                                </div>
+                                <button class="alertAction">Action</button>
+                            </div>
+
+                            <div class="alertItem warning">
+                                <div class="alertIcon">
+                                    <i class="fas fa-cloud-rain"></i>
+                                </div>
+                                <div class="alertContent">
+                                    <h5>Rain Expected Tomorrow</h5>
+                                    <p>Skip watering today - 85% rain probability</p>
+                                    <small>5 hours ago</small>
+                                </div>
+                                <button class="alertAction">OK</button>
+                            </div>
+
+                            <div class="alertItem info">
+                                <div class="alertIcon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="alertContent">
+                                    <h5>Fertilizer Reminder</h5>
+                                    <p>Time to apply NPK fertilizer for optimal growth</p>
+                                    <small>1 day ago</small>
+                                </div>
+                                <button class="alertAction">Schedule</button>
+                            </div>
+
+                            <div class="alertItem success">
+                                <div class="alertIcon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="alertContent">
+                                    <h5>Growth Milestone Reached</h5>
+                                    <p>Your crop has reached 50% growth stage</p>
+                                    <small>2 days ago</small>
+                                </div>
+                                <button class="alertAction">View</button>
+                            </div>
+
+                            <div class="alertItem info">
+                                <div class="alertIcon">
+                                    <i class="fas fa-thermometer"></i>
+                                </div>
+                                <div class="alertContent">
+                                    <h5>Temperature Alert</h5>
+                                    <p>Temperature dropping below optimal level tonight</p>
+                                    <small>3 days ago</small>
+                                </div>
+                                <button class="alertAction">Prepare</button>
+                            </div>
+                        </div>
+
+                        <div class="bottomNav">
+                            <button class="navBtn"><i class="fas fa-home"></i></button>
+                            <button class="navBtn"><i class="fas fa-map"></i></button>
+                            <button class="navBtn active"><i class="fas fa-bell"></i></button>
+                            <button class="navBtn"><i class="fas fa-cog"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

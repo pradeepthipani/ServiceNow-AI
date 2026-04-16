@@ -1,0 +1,19 @@
+# AI Farming Assistant - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core AI/ML
+langchain-openai==0.1.22
+langchain==0.1.20
+
+# Web Framework
+flask==3.0.0
+flask-cors==4.0.0
+
+# HTTP Client
+httpx==0.26.0
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# Testing & Utilities
+requests==2.31.0
