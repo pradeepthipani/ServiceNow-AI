@@ -387,6 +387,11 @@ body {
     display: flex;
     flex-direction: column;
     background: white;
+    overflow: hidden;
+}
+
+.loginScreen .phoneContent {
+    overflow-y: hidden;
 }
 
 .loginHeader {

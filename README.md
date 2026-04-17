@@ -2,6 +2,27 @@
 
 A visually stunning, fully interactive web application UI for an AI-powered Farming Assistant platform. This design showcases 11 complete screens optimized for farmers with a modern, minimal aesthetic.
 
+## 🚀 Quick Start
+
+### ⚡ One-Click Startup (Windows)
+Simply **double-click** this file:
+```
+start_farming_assistant.bat
+```
+This will automatically:
+1. Start the backend API server
+2. Open the frontend in your browser
+3. You're ready to use the app!
+
+**Alternatively** (Python/Mac/Linux):
+```bash
+python start_farming_assistant.py
+```
+
+For detailed information, see [API_CONNECTION_FIX.md](API_CONNECTION_FIX.md)
+
+---
+
 ## 🎯 Overview
 
 This is a **production-ready, pixel-perfect UI design system** featuring:
